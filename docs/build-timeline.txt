@@ -1,0 +1,20 @@
+00:00  human    start   Timer starts. Rules: ChatGPT (Codex) writes all the code, Claude only reviews and tests, $0 budget, 
+00:00  human    prompt  Build a Chrome extension (Manifest V3) called "Page Summarizer" that summarizes the current web page
+02:46  chatgpt  output  Codex finished round 1: README.md background.js content.js icons manifest.json unavailable.html 
+02:55  claude   review  Claude starts reviewing round 1 (read-only)
+04:28  claude   test    Claude tests: 3/5 pass. Card renders, survives hostile site CSS, error messages OK. FAIL: on a page 
+04:28  claude   review  Code review of Page Summarizer (round 1) by Claude. Please fix these issues in the current folder. K
+05:57  chatgpt  fix     Codex finished round 2 fixes
+06:18  claude   test    Claude re-tests round 2: 6/6 pass (article, comments page, English + Spanish output, error states)
+06:28  claude   review  Claude reviews round 2 diff: fixes look correct, no new bugs. Note for later: text scan now walks th
+11:27  human    test    Installed in real Chrome. First run: card opens, 'Preparing Gemini Nano…' (model download starting)
+14:06  human    test    User: card still stuck on 'Preparing Gemini Nano…' with no percentage while Chrome reports 'download
+14:31  claude   test    Claude reproduces it with a fake model: progress shows fine when Chrome sends events, but stays on '
+14:31  claude   review  Code review round 3 by Claude, from a real test in Chrome. Please fix this in the current folder and
+16:30  chatgpt  fix     Codex finished round 3 (download waiting state)
+17:05  claude   test    Claude re-tests round 3: 6/6 regression pass; silent-download case now shows a moving bar, explanati
+18:29  human    test    Round 3 in real Chrome: moving progress bar, explanation and elapsed timer show while Gemini Nano do
+22:32  human    note    Found why Gemini Nano never downloaded: Chrome needs 22 GB free disk, Mac had 15 GB. Cleared old iPh
+61:45  human    note    Gemini Nano (4.0 GB) finished downloading after a Chrome restart. Download took ~30 min at ~2.7 MB/s
+63:40  claude   test    Claude tests in real Chrome with Gemini Nano on Wikipedia 'Waggle dance': Key points, TL;DR and Head
+63:40  human    ship    Shipped: Page Summarizer works end to end, free and on-device.
